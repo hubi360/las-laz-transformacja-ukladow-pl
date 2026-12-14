@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="obrazy/logo.jpg alt=Logo programu: osie współrzędnych, siatka punktów i etykiety .LAS oraz .LAZ" width="140">
+  <img src="obrazy/logo.jpg" alt="Logo programu: osie współrzędnych, siatka punktów i etykiety .LAS oraz .LAZ" width="140">
 </p>
 
 # Transformacja współrzędnych LAS / LAZ
