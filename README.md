@@ -157,7 +157,6 @@ W folderze `przyklad/` jest syntetyczna chmura `przyklad_PL1992.laz` (149 tys. p
 ```
 las_transform_gui.py         program
 README.md                    ten plik
-logo.jpg                     logo programu
 Instrukcja_obslugi.pdf       instrukcja z rysunkami
 obrazy/                      zrzuty ekranu i schematy
 przyklad/                    plik do ćwiczeń i raport wzorcowy
