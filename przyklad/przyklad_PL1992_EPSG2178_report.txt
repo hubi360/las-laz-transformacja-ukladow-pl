@@ -1,0 +1,46 @@
+Transformacja współrzędnych LAS / LAZ - raport
+============================================
+Data    : 2026-12-13 12:04
+Wejście : /home/uzytkownik/Dane/przyklad_PL1992.laz
+Wyjście : /home/uzytkownik/Dane/przyklad_PL1992_EPSG2178.laz
+
+ETRF2000-PL / CS92 (EPSG:2180) -> ETRF2000-PL / CS2000/21 (EPSG:2178)
+  operacja: Inverse of Poland CS92 + Poland CS2000 zone 7 (with axis order normalized for visualization) (dokładność ok. 0 m)
+
+DOKŁADNOŚĆ TRANSFORMACJI
+W SKRÓCIE
+  - Samo przeliczenie jest ścisłe. Oba układy opierają się na tym samym układzie odniesienia
+    (datum), więc zmienia się tylko odwzorowanie kartograficzne - to czysta matematyka. Program
+    zmierzył jej błąd: 0.0001 mm. Zapis liczb z krokiem 0.001 m zaokrągla każdy punkt najwyżej o
+    0.71 mm. Wynik: Twoje punkty leżą we właściwym miejscu z dokładnością do 0.7 mm.
+  - Wysokości (Z) nie zostały zmienione - są dokładnie takie jak w Twoim pliku.
+  - Uwaga: to tylko dokładność samego przeliczenia. Nie uwzględniono, jak dokładny był Twój
+    pierwotny pomiar (skaner, GNSS, fotogrametria - zwykle kilka centymetrów lub więcej).
+
+SZCZEGÓŁY
+  Poziomo (X, Y)
+    - Oba układy mają ten sam układ odniesienia, więc zmienia się tylko odwzorowanie kartograficzne. To ścisła matematyka:
+      nie ma przesunięcia układu odniesienia, a więc i błędu takiego przesunięcia.
+    - Zmierzono na 20 000 punktach próbnych rozłożonych na cały plik: przeliczenie tam i z powrotem różni się najwyżej o 0.0000 mm (RMSE 0.0000 mm).
+    - Druga, niezależna implementacja odwzorowania Gaussa-Krügera zgadza się z wynikiem do 0.0001 mm (RMSE 0.0001 mm).
+  Wysokości (Z)
+    - Bez zmian: te same wartości co w pliku wejściowym, więc dokładność wysokości nie ulega zmianie.
+  Rozdzielczość pliku wyjściowego
+    - Współrzędne są zapisane z krokiem 0.001 m (X, Y), więc zapis dodaje najwyżej 0.71 mm w poziomie. Wysokości są kopiowane dokładnie bez zmian, więc zapis nie dodaje nic w pionie.
+  Nieuwzględnione
+    - Dokładność samej chmury punktów (skaner, GNSS, fotogrametria ...) - przenosi się bez zmian.
+
+  OPROGRAMOWANIE
+  Program            1.1.0 (2026-12-11)
+  Python             3.12.3
+  System operacyjny  Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39
+  numpy              2.5.4
+  laspy              2.7.0
+  Obsługa LAZ        lazrs
+  pyproj             3.8.0
+  PROJ               9.8.1
+  Baza EPSG          v12.029
+  Tcl/Tk             8.6
+  Użyte siatki transformacyjne: brak
+
+© 2026 Hubert Sybilski - hubert.sybilski@wat.edu.pl
