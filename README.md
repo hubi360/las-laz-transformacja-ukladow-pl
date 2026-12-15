@@ -161,3 +161,4 @@ Instrukcja_obslugi.pdf       instrukcja z rysunkami
 obrazy/                      zrzuty ekranu i schematy
 przyklad/                    plik do ćwiczeń i raport wzorcowy
 ```
+License: MIT License (See LICENSE file for details).
